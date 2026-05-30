@@ -197,7 +197,7 @@ public class scene extends JFrame implements GLEventListener, KeyListener
 
     public scene()
     {
-        setTitle("Lab #4 - Shadows and Advanced Techniques");
+        setTitle("Shader Programming Scene");
         setSize(1000, 600);
         myCanvas = new GLCanvas();
         myCanvas.addGLEventListener(this);
