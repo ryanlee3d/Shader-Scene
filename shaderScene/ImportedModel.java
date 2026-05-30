@@ -1,4 +1,4 @@
-package a4;
+package shaderScene;
 
 import java.io.BufferedReader;
 import java.io.IOException;

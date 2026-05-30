@@ -1,1 +1,1 @@
-javac a4/code.java
+javac -cp ".;%CLASSPATH%" shaderScene/CycleState.java shaderScene/ImportedModel.java shaderScene/Utils.java shaderScene/scene.java

@@ -1,4 +1,4 @@
-package a4;
+package shaderScene;
 
 import javax.swing.*;
 import java.lang.Math;
@@ -14,7 +14,7 @@ import java.awt.Image;
 import java.awt.image.BufferedImage;
 import org.joml.*;
 
-public class code extends JFrame implements GLEventListener, KeyListener
+public class scene extends JFrame implements GLEventListener, KeyListener
 {
     private GLCanvas myCanvas;
     private int renderingProgram1;
@@ -195,7 +195,7 @@ public class code extends JFrame implements GLEventListener, KeyListener
     private float[] flowerMatSpecular = {0.12f, 0.12f, 0.12f};
     private float flowerMatShininess = 10.0f;
 
-    public code()
+    public scene()
     {
         setTitle("Lab #4 - Shadows and Advanced Techniques");
         setSize(1000, 600);
@@ -212,12 +212,12 @@ public class code extends JFrame implements GLEventListener, KeyListener
     {
         GL4 gl = (GL4) GLContext.getCurrentGL();
 
-        towerObj  = new ImportedModel("a4/tower.obj");
-        starObj   = new ImportedModel("a4/star.obj");
-        cloudObj  = new ImportedModel("a4/cloud.obj");
-        sphereObj = new ImportedModel("a4/posLightMarker.obj");
-        rainDropObj = new ImportedModel("a4/rainDrop.obj");
-        flowerObj = new ImportedModel("a4/flowers.obj");
+        towerObj  = new ImportedModel("shaderScene/tower.obj");
+        starObj   = new ImportedModel("shaderScene/star.obj");
+        cloudObj  = new ImportedModel("shaderScene/cloud.obj");
+        sphereObj = new ImportedModel("shaderScene/posLightMarker.obj");
+        rainDropObj = new ImportedModel("shaderScene/rainDrop.obj");
+        flowerObj = new ImportedModel("shaderScene/flowers.obj");
 
         numTowerVertices  = towerObj.getNumVertices();
         numStarVertices   = starObj.getNumVertices();
@@ -228,11 +228,11 @@ public class code extends JFrame implements GLEventListener, KeyListener
         flowerMinY = findModelMinY(flowerObj);
         System.out.println("flowerMinY = " + flowerMinY);
 
-        renderingProgram1 = Utils.createShaderProgram("a4/vertShader1.glsl", "a4/fragShader1.glsl");
-        renderingProgram2 = Utils.createShaderProgram("a4/vertShader2.glsl", "a4/fragShader2.glsl");
-		renderingProgram2Geo = Utils.createShaderProgram("a4/vertShader2.glsl", "a4/geoShader.glsl", "a4/fragShader2.glsl");
-        renderingProgram2Tess = Utils.createShaderProgram("a4/vertShader2.glsl", "a4/tessCShader.glsl", "a4/tessEShader.glsl", "a4/fragShader2.glsl");
-        renderingProgramCubeMap = Utils.createShaderProgram("a4/vertCShader.glsl", "a4/fragCShader.glsl");
+        renderingProgram1 = Utils.createShaderProgram("shaderScene/vertShader1.glsl", "shaderScene/fragShader1.glsl");
+        renderingProgram2 = Utils.createShaderProgram("shaderScene/vertShader2.glsl", "shaderScene/fragShader2.glsl");
+		renderingProgram2Geo = Utils.createShaderProgram("shaderScene/vertShader2.glsl", "shaderScene/geoShader.glsl", "shaderScene/fragShader2.glsl");
+        renderingProgram2Tess = Utils.createShaderProgram("shaderScene/vertShader2.glsl", "shaderScene/tessCShader.glsl", "shaderScene/tessEShader.glsl", "shaderScene/fragShader2.glsl");
+        renderingProgramCubeMap = Utils.createShaderProgram("shaderScene/vertCShader.glsl", "shaderScene/fragCShader.glsl");
 
         gl.glGenVertexArrays(vao.length, vao, 0);
         gl.glBindVertexArray(vao[0]);
@@ -244,26 +244,26 @@ public class code extends JFrame implements GLEventListener, KeyListener
         cameraZ = 10.0f;
         startTime = System.currentTimeMillis();
 
-        groundTextureDay = Utils.loadTexture("a4/textures/Ground.jpg");
+        groundTextureDay = Utils.loadTexture("shaderScene/textures/Ground.jpg");
         finishTextureSetup(gl, groundTextureDay, true);
-        groundTextureStorm = Utils.loadTexture("a4/textures/mud.jpg");
+        groundTextureStorm = Utils.loadTexture("shaderScene/textures/mud.jpg");
         finishTextureSetup(gl, groundTextureStorm, true);
-        towerTexture = Utils.loadTexture("a4/textures/brick1.jpg");
+        towerTexture = Utils.loadTexture("shaderScene/textures/brick.png");
         finishTextureSetup(gl, towerTexture, false);
-        towerNormalMap = Utils.loadTexture("a4/normalMap/brick1.png");
+        towerNormalMap = Utils.loadTexture("shaderScene/normalMap/brick.jpg");
         finishTextureSetup(gl, towerNormalMap, false);
-        starTexture = Utils.loadTexture("a4/textures/gold.jpg");
+        starTexture = Utils.loadTexture("shaderScene/textures/gold.jpg");
         finishTextureSetup(gl, starTexture, false);
-        cloudTexture = Utils.loadTexture("a4/textures/cloud.jpg");
+        cloudTexture = Utils.loadTexture("shaderScene/textures/cloud.jpg");
         finishTextureSetup(gl, cloudTexture, false);
-        skyboxTexture = Utils.loadCubeMap("a4/cubeMap");
+        skyboxTexture = Utils.loadCubeMap("shaderScene/cubeMap");
         gl.glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
         gl.glEnable(GL_DEPTH_TEST);
 
-        loadTerrainHeightImage("a4/textures/groundHeight.jpg");
-        terrainHeightMap = Utils.loadTexture("a4/textures/groundHeight.jpg");
+        loadTerrainHeightImage("shaderScene/textures/groundHeight.jpg");
+        terrainHeightMap = Utils.loadTexture("shaderScene/textures/groundHeight.jpg");
         finishTextureSetup(gl, terrainHeightMap, false);
-        flowerTexture = Utils.loadTexture("a4/textures/flowers.jpg");
+        flowerTexture = Utils.loadTexture("shaderScene/textures/flowers.jpg");
         finishTextureSetup(gl, flowerTexture, false);
 
         setupShadowBuffers();
@@ -1474,6 +1474,6 @@ public class code extends JFrame implements GLEventListener, KeyListener
     public void dispose(GLAutoDrawable drawable) {}
     public static void main(String[] args) 
 	{ 
-		new code(); 
+		new scene(); 
 	}
 }

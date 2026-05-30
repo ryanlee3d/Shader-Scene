@@ -1,4 +1,4 @@
-package a4;
+package shaderScene;
 
 import org.joml.Vector3f;
 

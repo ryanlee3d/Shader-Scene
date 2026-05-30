@@ -1,4 +1,4 @@
-package a4;
+package shaderScene;
 
 import java.io.*;
 import java.nio.*;
