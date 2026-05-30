@@ -47,7 +47,7 @@ public class scene extends JFrame implements GLEventListener, KeyListener
     private boolean lightOn = true;
     private boolean showLightMarker = true;
     private boolean followSunLight = true;
-    private boolean showAxes = true;
+    private boolean showAxes = false;
 
     private int scSizeX, scSizeY;
     private int[] shadowTex = new int[1];
@@ -724,9 +724,12 @@ public class scene extends JFrame implements GLEventListener, KeyListener
         int tHeightScaleLoc = gl.glGetUniformLocation(renderingProgram2Tess, "terrainHeightScale");
         int tColorTexLoc = gl.glGetUniformLocation(renderingProgram2Tess, "samp");
         int tShadowTexLoc = gl.glGetUniformLocation(renderingProgram2Tess, "shadowTex");
+        int tAlphaLoc = gl.glGetUniformLocation(renderingProgram2Tess, "alpha");
 
         gl.glUniform1i(tColorTexLoc, 0);
         gl.glUniform1i(tShadowTexLoc, 1);
+        gl.glUniform1f(tAlphaLoc, 1.0f);
+        setFogUniforms(gl, renderingProgram2Tess, cycle);
         gl.glUniform1i(tUseVertexColorLoc, 0);
         gl.glUniform1i(tLightingEnabledLoc, lightOn ? 1 : 0);
         gl.glUniform1i(tUseNormalMapLoc, 0);
@@ -778,6 +781,19 @@ public class scene extends JFrame implements GLEventListener, KeyListener
         gl.glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         gl.glDrawArraysInstanced(GL_PATCHES, 0, 4, terrainPatchesPerSide * terrainPatchesPerSide);
         gl.glEnable(GL_CULL_FACE);
+    }
+
+    private void setFogUniforms(GL4 gl, int program, CycleState cycle)
+    {
+		int fogEnabledLoc = gl.glGetUniformLocation(program, "fogEnabled");
+		int fogColorLoc = gl.glGetUniformLocation(program, "fogColor");
+		int fogStartLoc = gl.glGetUniformLocation(program, "fogStart");
+		int fogEndLoc = gl.glGetUniformLocation(program, "fogEnd");
+
+		gl.glUniform1i(fogEnabledLoc, cycle.fogVisible ? 1 : 0);
+		gl.glUniform3f(fogColorLoc, 0.45f, 0.55f, 0.65f);
+		gl.glUniform1f(fogStartLoc, 3.0f);
+		gl.glUniform1f(fogEndLoc, 13.0f);
     }
 
     private void drawFlowers(GL4 gl, CycleState cycle)
@@ -850,15 +866,7 @@ public class scene extends JFrame implements GLEventListener, KeyListener
         gl.glUniform1i(normalMapLoc, 2);
         gl.glUniform1f(texTileLoc, 1.0f);
 		
-		int fogEnabledLoc = gl.glGetUniformLocation(renderingProgram2, "fogEnabled");
-		int fogColorLoc = gl.glGetUniformLocation(renderingProgram2, "fogColor");
-		int fogStartLoc = gl.glGetUniformLocation(renderingProgram2, "fogStart");
-		int fogEndLoc = gl.glGetUniformLocation(renderingProgram2, "fogEnd");
-
-		gl.glUniform1i(fogEnabledLoc, cycle.fogVisible ? 1 : 0);
-		gl.glUniform3f(fogColorLoc, 0.45f, 0.55f, 0.65f);
-		gl.glUniform1f(fogStartLoc, 3.0f);
-		gl.glUniform1f(fogEndLoc, 13.0f);
+		setFogUniforms(gl, renderingProgram2, cycle);
 
         setSharedLightingUniforms(gl);
         gl.glEnable(GL_CULL_FACE);
